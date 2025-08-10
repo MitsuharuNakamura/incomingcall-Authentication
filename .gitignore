@@ -14,6 +14,7 @@ yarn-error.log*
 
 # Twilio Serverless
 .twilio-functions
+.twiliodeployinfo
 
 # MacOS
 .DS_Store
