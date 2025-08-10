@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilio証券 - 新規登録</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-links">
+                    <a href="#">初めての方へ</a>
+                    <a href="#">口座開設</a>
+                    <a href="#">資料請求</a>
+                    <a href="#">お問い合わせ</a>
+                    <a href="#">サイトマップ</a>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1>Twilio証券</h1>
+                        <span class="company-info">金融商品取引業者 関東財務局長（金商）第123号</span>
+                    </div>
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="index.html" class="nav-item">ホーム</a></li>
+                            <li><a href="#" class="nav-item">取引</a>
+                                <div class="dropdown">
+                                    <a href="#">国内株式</a>
+                                    <a href="#">外国株式</a>
+                                    <a href="#">投資信託</a>
+                                    <a href="#">債券</a>
+                                </div>
+                            </li>
+                            <li><a href="#" class="nav-item">口座管理</a></li>
+                            <li><a href="#" class="nav-item">マーケット</a></li>
+                            <li><a href="#" class="nav-item">情報</a></li>
+                            <li><a href="#" class="nav-item">NISA</a></li>
+                            <li><a href="#" class="nav-item">iDeCo</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="otp-container" style="max-width: 600px; margin-top: 3rem;">
+                <h2 style="color: #074387; margin-bottom: 1.5rem; text-align: center;">新規口座開設</h2>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="lastName">姓</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="firstName">名</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">電話番号（ハイフンなし）</label>
+                        <input type="tel" id="phone" name="phone" pattern="[0-9]{10,11}" placeholder="09012345678" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">パスワード</label>
+                        <input type="password" id="password" name="password" minlength="8" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">パスワード（確認）</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" minlength="8" required>
+                    </div>
+                    
+                    <div class="error-message" id="errorMessage"></div>
+                    <div class="success-message" id="successMessage"></div>
+                    
+                    <button type="submit" class="btn btn-primary">登録する</button>
+                </form>
+                
+                <div class="register-link">
+                    <p>すでにアカウントをお持ちの方</p>
+                    <a href="index.html" class="btn btn-secondary">ログインはこちら</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Twilio証券株式会社. All rights reserved.</p>
+            <p>金融商品取引業者 関東財務局長（金商）第123号</p>
+        </div>
+    </footer>
+
+    <script src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilio証券 - SMS認証</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-links">
+                    <a href="#">初めての方へ</a>
+                    <a href="#">口座開設</a>
+                    <a href="#">資料請求</a>
+                    <a href="#">お問い合わせ</a>
+                    <a href="#">サイトマップ</a>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1>Twilio証券</h1>
+                        <span class="company-info">金融商品取引業者 関東財務局長（金商）第123号</span>
+                    </div>
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="index.html" class="nav-item">ホーム</a></li>
+                            <li><a href="#" class="nav-item">取引</a>
+                                <div class="dropdown">
+                                    <a href="#">国内株式</a>
+                                    <a href="#">外国株式</a>
+                                    <a href="#">投資信託</a>
+                                    <a href="#">債券</a>
+                                </div>
+                            </li>
+                            <li><a href="#" class="nav-item">口座管理</a></li>
+                            <li><a href="#" class="nav-item">マーケット</a></li>
+                            <li><a href="#" class="nav-item">情報</a></li>
+                            <li><a href="#" class="nav-item">NISA</a></li>
+                            <li><a href="#" class="nav-item">iDeCo</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="otp-container">
+                <h2 style="color: #074387; margin-bottom: 1rem; text-align: center;">SMS認証</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                    ご登録の電話番号にSMSで6桁の認証コードを送信しました。<br>
+                    認証コードを入力してください。
+                </p>
+                
+                <form id="otpForm">
+                    <div class="otp-input-group">
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                    </div>
+                    
+                    <div class="error-message" id="errorMessage"></div>
+                    <div class="success-message" id="successMessage"></div>
+                    
+                    <button type="submit" class="btn btn-primary">認証する</button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="color: #666;">認証コードが届かない場合</p>
+                    <button id="resendBtn" class="btn btn-secondary" style="margin-top: 0.5rem;">再送信する</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Twilio証券株式会社. All rights reserved.</p>
+            <p>金融商品取引業者 関東財務局長（金商）第123号</p>
+        </div>
+    </footer>
+
+    <script src="otp.js"></script>
+</body>
+</html>

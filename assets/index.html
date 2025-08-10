@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilio証券 - ログイン</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-links">
+                    <a href="#">初めての方へ</a>
+                    <a href="#">口座開設</a>
+                    <a href="#">資料請求</a>
+                    <a href="#">お問い合わせ</a>
+                    <a href="#">サイトマップ</a>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1>Twilio証券</h1>
+                        <span class="company-info">金融商品取引業者 関東財務局長（金商）第123号</span>
+                    </div>
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="#" class="nav-item">取引</a>
+                                <div class="dropdown">
+                                    <a href="#">国内株式</a>
+                                    <a href="#">外国株式</a>
+                                    <a href="#">投資信託</a>
+                                    <a href="#">債券</a>
+                                </div>
+                            </li>
+                            <li><a href="#" class="nav-item">口座管理</a></li>
+                            <li><a href="#" class="nav-item">マーケット</a></li>
+                            <li><a href="#" class="nav-item">情報</a></li>
+                            <li><a href="#" class="nav-item">NISA</a></li>
+                            <li><a href="#" class="nav-item">iDeCo</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container main-content">
+            <div class="login-section">
+                <div class="login-box">
+                    <h2>ログイン</h2>
+                    
+                    <div class="security-notice">
+                        <div class="notice-icon">🔐</div>
+                        <div class="notice-content">
+                            <h3>セキュリティ認証について</h3>
+                            <p>ログイン前に以下の電話番号にお電話ください（3分間有効）</p>
+                            <div class="phone-number" id="twilioPhoneNumber">
+                                読み込み中...
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">メールアドレス</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">パスワード</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="error-message" id="errorMessage"></div>
+                        <button type="submit" class="btn btn-primary">ログイン</button>
+                    </form>
+
+                    <div class="register-link">
+                        <p>アカウントをお持ちでない方</p>
+                        <a href="register.html" class="btn btn-secondary">新規登録はこちら</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="market-widget">
+                    <h3>市況・マーケット</h3>
+                    <div class="market-grid">
+                        <div class="market-item">
+                            <span class="market-name">日経平均株価</span>
+                            <div class="market-data">
+                                <span class="market-value up">38,245.80</span>
+                                <span class="change up">+487.50 (+1.29%)</span>
+                            </div>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-name">TOPIX</span>
+                            <div class="market-data">
+                                <span class="market-value up">2,645.32</span>
+                                <span class="change up">+21.14 (+0.81%)</span>
+                            </div>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-name">NYダウ</span>
+                            <div class="market-data">
+                                <span class="market-value down">42,156.33</span>
+                                <span class="change down">-126.67 (-0.30%)</span>
+                            </div>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-name">ナスダック</span>
+                            <div class="market-data">
+                                <span class="market-value up">18,123.45</span>
+                                <span class="change up">+45.23 (+0.25%)</span>
+                            </div>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-name">ドル/円</span>
+                            <div class="market-data">
+                                <span class="market-value">147.85</span>
+                                <span class="change up">+0.12 (+0.08%)</span>
+                            </div>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-name">ユーロ/円</span>
+                            <div class="market-data">
+                                <span class="market-value">160.23</span>
+                                <span class="change down">-0.34 (-0.21%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="market-footer">
+                        <small>※リアルタイム株価（20分遅れ）</small>
+                    </div>
+                </div>
+
+                <div class="campaign-widget">
+                    <h3>キャンペーン・お知らせ</h3>
+                    <div class="campaign-list">
+                        <div class="campaign-item new">
+                            <span class="badge new">New</span>
+                            <a href="#">新NISA対応！手数料無料キャンペーン開催中</a>
+                            <span class="date">2024.08.10</span>
+                        </div>
+                        <div class="campaign-item">
+                            <span class="badge important">重要</span>
+                            <a href="#">システムメンテナンスのお知らせ</a>
+                            <span class="date">2024.08.08</span>
+                        </div>
+                        <div class="campaign-item">
+                            <a href="#">外国株式取引手数料引き下げのご案内</a>
+                            <span class="date">2024.08.05</span>
+                        </div>
+                        <div class="campaign-item">
+                            <a href="#">投資信託の積立投資で最大5,000円プレゼント</a>
+                            <span class="date">2024.08.01</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-widget">
+                    <h3>主要サービス</h3>
+                    <div class="service-grid">
+                        <div class="service-item">
+                            <div class="service-icon">📊</div>
+                            <h4>国内株式</h4>
+                            <p>手数料業界最安水準</p>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">🌍</div>
+                            <h4>外国株式</h4>
+                            <p>9カ国の主要市場</p>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">💰</div>
+                            <h4>投資信託</h4>
+                            <p>2,600本超の豊富な品揃え</p>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">🔒</div>
+                            <h4>NISA・iDeCo</h4>
+                            <p>税制優遇制度を活用</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Twilio証券株式会社. All rights reserved.</p>
+            <p>金融商品取引業者 関東財務局長（金商）第123号</p>
+        </div>
+    </footer>
+
+    <script src="login.js"></script>
+</body>
+</html>
