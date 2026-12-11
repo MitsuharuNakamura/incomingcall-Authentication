@@ -9,7 +9,7 @@ Twilio Functions & Assetsを使用した証券会社風の着信認証システ�
 ## 機能
 
 ### 🔐 セキュリティ機能
-- **着信認証**: ログイン前にTwilio電話番号へ電話をかけて3分間の認証ロックを解除
+- **着信認証**: ログイン前にTwilio電話番号へ電話をかけ、通話がつながった時点で3分間の認証ロックを解除（音声ガイダンス再生後に自動切断）
 - **SMS OTP認証**: 新規登録時のTwilio Verifyによる電話番号認証
 - **2段階認証**: 着信認証 + ID/パスワード認証の組み合わせ
 
@@ -25,7 +25,7 @@ Twilio Functions & Assetsを使用した証券会社風の着信認証システ�
 - **バックエンド**: Twilio Functions (Node.js)
 - **データストレージ**: Twilio Sync
 - **認証**: Twilio Verify (SMS OTP)
-- **着信処理**: Twilio Voice Webhooks
+- **着信処理**: Twilio Voice Webhooks（TwiML `<Say>` による音声ガイダンス）
 - **デプロイ**: Twilio Serverless
 
 ## セットアップ
@@ -64,6 +64,16 @@ TWILIO_PHONE_NUMBER=your_twilio_phone_number
 twilio serverless:deploy
 ```
 
+### 6. 電話番号のWebhook設定
+Twilio Console の「Phone Numbers > Active Numbers」から着信用の電話番号を開き、Voice Configuration を以下のように設定してください：
+
+| 項目 | 設定値 |
+|---|---|
+| A call comes in | Webhook / `https://<your-domain>.twil.io/incoming-call` / HTTP POST |
+| Call status changes | 空欄（設定不要） |
+
+> 着信時にTwilioが通話に応答して音声ガイダンスを再生するため、1通話あたり十数秒程度の通話料金が発生します。
+
 ## 使用方法
 
 ### 新規ユーザー登録
@@ -72,7 +82,7 @@ twilio serverless:deploy
 3. SMS OTPで電話番号を認証
 
 ### ログイン
-1. 表示されたTwilio電話番号に電話をかける（コール後すぐ切ってOK）
+1. 表示されたTwilio電話番号に電話をかける（通話がつながると認証完了の音声メッセージが流れ、自動で電話が切れます）
 2. 3分以内にメールアドレスとパスワードでログイン
 3. ダッシュボードに移動
 
@@ -87,8 +97,8 @@ twilio serverless:deploy
          │                       │                       │
          ▼                       ▼                       ▼
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Twilio Voice  │    │  Twilio Verify  │    │   Call Status   │
-│   (着信検知)      │    │   (SMS OTP)    │    │   Webhooks      │
+│   Twilio Voice  │    │  Twilio Verify  │    │  Voice Webhook  │
+│ (着信・音声応答)  │    │   (SMS OTP)    │    │ (接続時に認証記録)│
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
@@ -100,7 +110,7 @@ twilio serverless:deploy
 - `POST /verify-otp` - OTP認証
 - `POST /resend-otp` - OTP再送信
 - `GET /get-phone-number` - 着信用電話番号取得
-- `POST /incoming-call` - 着信Webhook（Call Status）
+- `POST /incoming-call` - 着信Webhook（Voice「A call comes in」）。通話接続時に認証を記録し、音声メッセージ再生後に切断
 
 ### Assets
 - `/index.html` - メインページ
